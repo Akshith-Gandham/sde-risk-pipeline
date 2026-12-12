@@ -35,3 +35,7 @@ References:
 - [ ] Real data (yfinance), baselines: plug-in Merton, mean-variance, equal weight
 - [ ] Posterior-propagated CVaR, out-of-sample backtest
 - [ ] Head-to-head vs PPO agent from rl-market-maker
+
+## License
+
+MIT, see LICENSE.
