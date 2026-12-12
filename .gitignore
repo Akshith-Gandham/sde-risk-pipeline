@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+data/
+papers/
+*.pt
+results/env_build.log
+results/train*.log
+results/validate_liquidation.log

@@ -1,0 +1,10 @@
+nodrift     in-model objective=2.5287
+nodrift_s1  in-model objective=2.5897
+kblr        in-model objective=2.6275
+kblr_s1     in-model objective=2.5656
+krob2       in-model objective=2.6840
+krob2_s1    in-model objective=2.5878
+  kblr      - nodrift    : +0.0987 +/- 0.0103
+  kblr_s1   - nodrift_s1 : -0.0241 +/- 0.0069
+  krob2     - nodrift    : +0.1553 +/- 0.0070
+  krob2_s1  - nodrift_s1 : -0.0019 +/- 0.0047

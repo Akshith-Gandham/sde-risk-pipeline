@@ -1,0 +1,128 @@
+import numpy as np
+import pandas as pd
+import torch
+
+from sdepipe.control.liquidation import LiqPolicy, LiquidationProblem, zero_drift
+from sdepipe.risk.metrics import cvar
+
+ETA, ALPHA, GAMMA, LAM, PSI, T, EPS = 2.0, 0.6, 0.1, 0.1, 10.0, 5.0, 1e-4
+STEPS = 20
+dt = T / STEPS
+rng = np.random.default_rng(0)
+
+d = torch.load("data/drift.pt", weights_only=False)
+prob = LiquidationProblem(d["cov3"].numpy(), zero_drift, eta=ETA, alpha=ALPHA, gamma=GAMMA, lam=LAM, psi=PSI, horizon=T)
+px = pd.read_csv("data/prices.csv", index_col=0, parse_dates=True)
+lp = np.log(px).values
+z_all = np.clip(np.nan_to_num(np.load("data/z_roll.npy")), -3.0, 3.0)
+gate_all = np.load("data/gate.npy")
+test_start = int(np.searchsorted(px.index, pd.Timestamp("2023-01-01")))
+starts = np.arange(test_start, len(px) - int(T))
+W = len(starts)
+offs = np.arange(int(T) + 1)
+r_path = 100 * (lp[starts[:, None] + offs] - lp[starts][:, None, :])
+z_path = z_all[starts[:, None] + offs]
+print(f"{W} overlapping windows, {px.index[starts[0]].date()} to {px.index[starts[-1]].date()} starts")
+
+
+def at(path, tau):
+    i = min(int(tau), int(T) - 1)
+    f = tau - i
+    return path[:, i] * (1 - f) + path[:, i + 1] * f
+
+
+def run(policy_fn):
+    q = torch.ones(W, 2)
+    cum = torch.zeros(W, 2)
+    cost = torch.zeros(W)
+    risk = torch.zeros(W)
+    for k in range(STEPS):
+        t = k * dt
+        r0, r1 = torch.as_tensor(at(r_path, t), dtype=torch.float32), torch.as_tensor(at(r_path, t + dt), dtype=torch.float32)
+        z0 = torch.as_tensor(at(z_path, t), dtype=torch.float32)
+        x = torch.cat([r0 - GAMMA * cum, z0[:, None], q], dim=1)
+        with torch.no_grad():
+            u = policy_fn(torch.full((W, 1), t), x)
+        sold = torch.minimum(torch.clamp(u * dt, min=0.0), q)
+        ue = sold / dt
+        price = (r0 + r1) / 2 - GAMMA * (cum + sold / 2)
+        risk = risk + LAM * ((q @ prob.C) * q).sum(-1) * dt
+        cost = cost - (sold * price).sum(-1) + ETA * ((ue**2 + EPS) ** ((1 + ALPHA) / 2)).sum(-1) * dt
+        q, cum = q - sold, cum + sold
+    rT = torch.as_tensor(r_path[:, -1], dtype=torch.float32) - GAMMA * cum
+    cost = cost - (q * rT).sum(-1) + PSI * (q**2).sum(-1)
+    return cost.numpy(), q.numpy(), risk.numpy()
+
+
+def twap(t, x):
+    return torch.full((x.shape[0], 2), 1.0 / T)
+
+
+policies = {"twap": twap}
+import os
+for v in ("nodrift", "nodrift_s1", "blr", "blr_s1", "rob2", "rob2_s1", "rob4", "rob4_s1"):
+    if not os.path.exists(f"results/liq_{v}.pt"):
+        continue
+    pol = LiqPolicy(prob.scale)
+    pol.load_state_dict(torch.load(f"results/liq_{v}.pt")["policy"])
+    policies[v] = pol
+
+print("\ninitial sell rate u(0; z, q=1,1) per asset (fraction/day):")
+for name, pol in policies.items():
+    row = []
+    for zz in (-2.0, 0.0, 2.0):
+        x = torch.tensor([[0.0, 0.0, zz, 1.0, 1.0]])
+        row.append(pol(torch.zeros(1, 1), x)[0].detach().numpy().round(3))
+    print(f"  {name:10s} z=-2:{row[0]}  z=0:{row[1]}  z=+2:{row[2]}")
+
+res = {n: run(p) for n, p in policies.items()}
+obj = {n: c + rk for n, (c, q, rk) in res.items()}
+cost = {n: c for n, (c, q, rk) in res.items()}
+
+
+def avg(base):
+    names = [n for n in (base, base + "_s1") if n in obj]
+    return np.mean([obj[n] for n in names], axis=0), np.mean([cost[n] for n in names], axis=0)
+
+
+combo = {}
+for base in ("nodrift", "blr", "rob2", "rob4"):
+    if base in obj:
+        combo[base] = avg(base)
+gate_w = gate_all[starts].astype(bool)
+for base in ("blr", "rob2", "rob4"):
+    if base in combo:
+        combo["gated_" + base] = (np.where(gate_w, combo[base][0], combo["nodrift"][0]),
+                                  np.where(gate_w, combo[base][1], combo["nodrift"][1]))
+combo["twap"] = (obj["twap"], cost["twap"])
+
+print(f"\n{W} windows, gate on in {gate_w.mean():.2f} of them")
+print("per-run objective (cost + risk penalty):")
+for n in obj:
+    print(f"  {n:10s} objective={obj[n].mean():.4f}  cost={cost[n].mean():.4f}  cvar95(cost)={cvar(cost[n], 0.95):.4f}")
+print("\nseed-averaged policies:")
+for n, (o, c) in combo.items():
+    print(f"  {n:12s} objective={o.mean():.4f}  cost={c.mean():.4f}  cvar95(cost)={cvar(c, 0.95):.4f}")
+
+
+def boot(diff, block=10, n=2000):
+    nb = int(np.ceil(len(diff) / block))
+    means = []
+    for _ in range(n):
+        st = rng.integers(0, len(diff) - block, nb)
+        means.append(np.concatenate([diff[s:s + block] for s in st])[:len(diff)].mean())
+    return np.percentile(means, [2.5, 97.5])
+
+
+print("\npaired objective difference (negative = first is cheaper), block bootstrap 95% CI:")
+pairs = [("nodrift", "twap"), ("blr", "nodrift"), ("rob2", "nodrift"), ("rob4", "nodrift"), ("rob2", "blr"), ("rob4", "blr"),
+         ("gated_blr", "nodrift"), ("gated_rob2", "nodrift"), ("gated_rob4", "nodrift")]
+for a, b in pairs:
+    if a not in combo or b not in combo:
+        continue
+    diff = combo[a][0] - combo[b][0]
+    lo, hi = boot(diff)
+    print(f"  {a:11s} - {b:8s}: mean={diff.mean():+.4f}  CI=[{lo:+.4f}, {hi:+.4f}]")
+if "nodrift" in obj and "nodrift_s1" in obj:
+    diff = obj["nodrift_s1"] - obj["nodrift"]
+    print(f"\nsolver noise floor (nodrift seed1 - seed0): {diff.mean():+.4f}")

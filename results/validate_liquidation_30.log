@@ -1,0 +1,32 @@
+exact |u| rms=0.5882
+iter  0 critic=1.04e+01 actor=-8.920 relL2(u)=2.5887
+iter  1 critic=1.74e+01 actor=-2.101 relL2(u)=1.2268
+iter  2 critic=2.32e+01 actor=-0.494 relL2(u)=0.7647
+iter  3 critic=1.96e+01 actor=-0.508 relL2(u)=0.5746
+iter  4 critic=1.25e+01 actor=-1.483 relL2(u)=0.8617
+iter  5 critic=2.53e+00 actor=-2.210 relL2(u)=0.5089
+iter  6 critic=1.29e+00 actor=-1.524 relL2(u)=0.2716
+iter  7 critic=8.58e-01 actor=-1.931 relL2(u)=0.2336
+iter  8 critic=4.94e-01 actor=-1.791 relL2(u)=0.1863
+iter  9 critic=2.12e-01 actor=-1.844 relL2(u)=0.1626
+iter 10 critic=1.87e-01 actor=-1.851 relL2(u)=0.1543
+iter 11 critic=1.52e-01 actor=-1.664 relL2(u)=0.1310
+iter 12 critic=1.56e-01 actor=-2.121 relL2(u)=0.1289
+iter 13 critic=6.30e-02 actor=-1.808 relL2(u)=0.1190
+iter 14 critic=4.63e-02 actor=-1.996 relL2(u)=0.1205
+iter 15 critic=5.13e-02 actor=-1.579 relL2(u)=0.1167
+iter 16 critic=6.39e-02 actor=-1.691 relL2(u)=0.1099
+iter 17 critic=4.71e-02 actor=-1.864 relL2(u)=0.1078
+iter 18 critic=1.30e-01 actor=-1.973 relL2(u)=0.0981
+iter 19 critic=4.34e-02 actor=-1.939 relL2(u)=0.1013
+iter 20 critic=3.65e-02 actor=-1.436 relL2(u)=0.0906
+iter 21 critic=1.79e-02 actor=-1.599 relL2(u)=0.0841
+iter 22 critic=1.36e-02 actor=-1.827 relL2(u)=0.0806
+iter 23 critic=8.08e-02 actor=-1.656 relL2(u)=0.0734
+iter 24 critic=1.27e-02 actor=-1.974 relL2(u)=0.0672
+iter 25 critic=1.36e-02 actor=-1.659 relL2(u)=0.0670
+iter 26 critic=3.51e-02 actor=-2.158 relL2(u)=0.0692
+iter 27 critic=1.66e-02 actor=-1.946 relL2(u)=0.0634
+iter 28 critic=3.08e-02 actor=-1.665 relL2(u)=0.0551
+iter 29 critic=1.52e-02 actor=-1.691 relL2(u)=0.0547
+done (1533s)

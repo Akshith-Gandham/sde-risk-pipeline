@@ -1,0 +1,23 @@
+window selection on train only (next-day relative return on z):
+  W= 40 train slope=-0.043 t=-2.94 | (test slope=-0.046 t=-2.44, not used for selection)
+  W= 60 train slope=-0.043 t=-2.90 | (test slope=-0.049 t=-2.72, not used for selection)
+  W=120 train slope=-0.066 t=-3.85 | (test slope=-0.044 t=-2.50, not used for selection)
+  W=250 train slope=-0.086 t=-4.07 | (test slope=-0.030 t=-1.87, not used for selection)
+selected W = 250
+z train mean/std=-0.03/1.18  test mean/std=-0.47/1.25  test max|z|=3.52
+coef (intercept, slope) per output [r1, r2, dz]:
+ [[ 0.0114 -0.0626]
+ [ 0.0142  0.0237]
+ [-0.0002 -0.0442]]
+
+out-of-sample R2 vs train-mean baseline (test period):
+  BLR: r1=-0.0009 r2=-0.0017 rel=-0.0164 dz=-0.0105
+  BNN: r1=-0.0091 r2=-0.0195 rel=-0.0098 dz=+0.0010
+  BLR 2023: rel R2=+0.0075
+  BLR 2024: rel R2=-0.0024
+  BLR 2025: rel R2=-0.0918
+  BLR 2026: rel R2=+0.0162
+
+drift at z=+/-2 (mean +/- posterior sd), %/day:
+  z=-2: r1=+0.137±0.061 r2=-0.033±0.051 dz=+0.0883±0.0143
+  z=+2: r1=-0.114±0.062 r2=+0.061±0.052 dz=-0.0886±0.0147

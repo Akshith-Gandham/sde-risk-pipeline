@@ -1,0 +1,15 @@
+seed: 0
+process: zhao
+dim: 2
+horizon: 1.0
+steps: 100
+n_paths: 1000
+n_test_paths: 200
+bnn:
+  hidden: [32, 32]
+  prior_std: 1.0
+  kappa: 100.0
+  lr: 1.0e-3
+  epochs: 300
+  batch_size: 4096
+  mc_samples: 50

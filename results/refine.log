@@ -1,0 +1,24 @@
+kft seed 0: refining from nodrift
+    step 0 train objective 2.4670
+    step 100 train objective 2.5960
+    step 200 train objective 2.4323
+    step 300 train objective 2.4345
+  in-model objective 2.5287 -> 2.5073  (change -0.0214 +/- 0.0043)
+kft seed 1: refining from nodrift_s1
+    step 0 train objective 2.4791
+    step 100 train objective 2.4639
+    step 200 train objective 2.4492
+    step 300 train objective 2.4758
+  in-model objective 2.5897 -> 2.5061  (change -0.0835 +/- 0.0098)
+kft2 seed 0: refining from nodrift
+    step 0 train objective 2.4969
+    step 100 train objective 2.6302
+    step 200 train objective 2.4702
+    step 300 train objective 2.4664
+  in-model objective 2.5577 -> 2.5424  (change -0.0153 +/- 0.0036)
+kft2 seed 1: refining from nodrift_s1
+    step 0 train objective 2.5148
+    step 100 train objective 2.4950
+    step 200 train objective 2.4795
+    step 300 train objective 2.5120
+  in-model objective 2.6214 -> 2.5411  (change -0.0802 +/- 0.0101)

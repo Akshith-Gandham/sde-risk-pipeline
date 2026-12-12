@@ -1,0 +1,17 @@
+z train mean/std=-0.00/1.00  test mean/std=-0.04/0.73  test max|z|=4.96
+coef (intercept, slope) per output [r1, r2, dz]:
+ [[ 1.190e-02 -1.869e-01]
+ [ 1.300e-02 -2.060e-02]
+ [-6.000e-04 -7.144e-01]]
+
+out-of-sample R2 vs train-mean baseline (test period):
+  BLR: r1=-0.0086 r2=-0.0021 rel=+0.0106 dz=+0.3462
+  BNN: r1=-0.0016 r2=-0.0036 rel=+0.0014 dz=+0.3477
+  BLR 2023: rel R2=+0.0112
+  BLR 2024: rel R2=+0.0428
+  BLR 2025: rel R2=-0.0336
+  BLR 2026: rel R2=+0.0216
+
+drift at z=+/-2 (mean +/- posterior sd), %/day:
+  z=-2: r1=+0.386±0.065 r2=+0.054±0.054 dz=+1.4283±0.0531
+  z=+2: r1=-0.362±0.065 r2=-0.028±0.054 dz=-1.4295±0.0531

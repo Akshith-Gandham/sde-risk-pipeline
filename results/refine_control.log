@@ -1,0 +1,6 @@
+control seed 0: refining nodrift under ZERO drift
+  zero-drift model: control(nft)=2.5605 drift-refined(kft)=2.6003  kft - nft = +0.0398 +/- 0.0066
+  kalman-drift model: control(nft)=2.5179 drift-refined(kft)=2.5073  kft - nft = -0.0106 +/- 0.0031
+control seed 1: refining nodrift_s1 under ZERO drift
+  zero-drift model: control(nft)=2.5605 drift-refined(kft)=2.5999  kft - nft = +0.0394 +/- 0.0066
+  kalman-drift model: control(nft)=2.5181 drift-refined(kft)=2.5061  kft - nft = -0.0120 +/- 0.0030

@@ -1,0 +1,12 @@
+bnn trained
+zero control   mean_cost=0.7577 cvar95=2.5047
+exact optimal  mean_cost=0.6976 cvar95=2.2822
+draw 0: relL2(u vs exact)=0.2838 mean_cost=0.7082 cvar95=2.3023 (176s)
+draw 1: relL2(u vs exact)=0.3478 mean_cost=0.7090 cvar95=2.3138 (55s)
+draw 2: relL2(u vs exact)=0.3470 mean_cost=0.7085 cvar95=2.3117 (56s)
+draw 3: relL2(u vs exact)=0.3346 mean_cost=0.7108 cvar95=2.3169 (58s)
+draw 4: relL2(u vs exact)=0.4553 mean_cost=0.7181 cvar95=2.3371 (60s)
+control spread across draws (mean std): 0.1146   exact |u| rms: 0.3704
+mean cost over draws: 0.7109 +- 0.0037  (exact optimal 0.6976)
+cvar95 over draws:    2.3163 +- 0.0115  (exact optimal 2.2822)
+finished

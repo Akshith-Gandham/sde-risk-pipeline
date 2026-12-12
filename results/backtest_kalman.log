@@ -1,0 +1,38 @@
+985 overlapping windows, 2023-01-03 to 2026-12-04 starts
+
+initial sell rate u(0; z, q=1,1) per asset (fraction/day):
+  twap       z=-2:[0.2 0.2]  z=0:[0.2 0.2]  z=+2:[0.2 0.2]
+  nodrift    z=-2:[0.47  0.389]  z=0:[0.469 0.379]  z=+2:[0.47  0.371]
+  nodrift_s1 z=-2:[0.444 0.346]  z=0:[0.449 0.343]  z=+2:[0.449 0.336]
+  kblr       z=-2:[0.393 0.291]  z=0:[0.484 0.335]  z=+2:[0.56  0.371]
+  kblr_s1    z=-2:[0.308 0.463]  z=0:[0.421 0.474]  z=+2:[0.53  0.478]
+  krob2      z=-2:[0.452 0.277]  z=0:[0.508 0.3  ]  z=+2:[0.548 0.31 ]
+  krob2_s1   z=-2:[0.341 0.459]  z=0:[0.41  0.458]  z=+2:[0.473 0.454]
+
+985 windows, gate on in 0.65 of them
+per-run objective (cost + risk penalty):
+  twap       objective=2.5319  cost=1.3731  cvar95(cost)=7.0666
+  nodrift    objective=2.3271  cost=1.5341  cvar95(cost)=6.1676
+  nodrift_s1 objective=2.3647  cost=1.4444  cvar95(cost)=6.4508
+  kblr       objective=2.4605  cost=1.7221  cvar95(cost)=6.2521
+  kblr_s1    objective=2.3910  cost=1.5636  cvar95(cost)=6.2966
+  krob2      objective=2.4865  cost=1.7142  cvar95(cost)=6.3809
+  krob2_s1   objective=2.3960  cost=1.5291  cvar95(cost)=6.3769
+
+seed-averaged policies:
+  nodrift      objective=2.3459  cost=1.4893  cvar95(cost)=6.3005
+  kblr         objective=2.4257  cost=1.6429  cvar95(cost)=6.2603
+  krob2        objective=2.4413  cost=1.6217  cvar95(cost)=6.3596
+  gated_kblr   objective=2.3985  cost=1.5891  cvar95(cost)=6.2627
+  gated_krob2  objective=2.4070  cost=1.5740  cvar95(cost)=6.3357
+  twap         objective=2.5319  cost=1.3731  cvar95(cost)=7.0666
+
+paired objective difference (negative = first is cheaper), block bootstrap 95% CI:
+  nodrift     - twap    : mean=-0.1860  CI=[-0.2322, -0.1479]
+  kblr        - nodrift : mean=+0.0798  CI=[+0.0546, +0.1027]
+  krob2       - nodrift : mean=+0.0953  CI=[+0.0817, +0.1079]
+  krob2       - kblr    : mean=+0.0155  CI=[+0.0023, +0.0288]
+  gated_kblr  - nodrift : mean=+0.0525  CI=[+0.0320, +0.0753]
+  gated_krob2 - nodrift : mean=+0.0611  CI=[+0.0483, +0.0760]
+
+solver noise floor (nodrift seed1 - seed0): +0.0376

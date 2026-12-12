@@ -1,0 +1,17 @@
+name: sde-risk
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - pytorch
+  - pyyaml
+  - pytest
+  - pip
+  - pip:
+      - yfinance
+      - -e .

@@ -1,0 +1,44 @@
+985 overlapping windows, 2023-01-03 to 2026-12-04 starts
+
+initial sell rate u(0; z, q=1,1) per asset (fraction/day):
+  twap       z=-2:[0.2 0.2]  z=0:[0.2 0.2]  z=+2:[0.2 0.2]
+  nodrift    z=-2:[0.47  0.389]  z=0:[0.469 0.379]  z=+2:[0.47  0.371]
+  nodrift_s1 z=-2:[0.444 0.346]  z=0:[0.449 0.343]  z=+2:[0.449 0.336]
+  nft        z=-2:[0.449 0.402]  z=0:[0.449 0.4  ]  z=+2:[0.452 0.396]
+  nft_s1     z=-2:[0.452 0.405]  z=0:[0.453 0.402]  z=+2:[0.451 0.398]
+  kft        z=-2:[0.335 0.374]  z=0:[0.438 0.388]  z=+2:[0.541 0.401]
+  kft_s1     z=-2:[0.353 0.392]  z=0:[0.455 0.395]  z=+2:[0.56  0.396]
+  kft2       z=-2:[0.373 0.393]  z=0:[0.437 0.396]  z=+2:[0.5   0.398]
+  kft2_s1    z=-2:[0.392 0.41 ]  z=0:[0.453 0.404]  z=+2:[0.515 0.396]
+
+985 windows, gate on in 0.65 of them
+per-run objective (cost + risk penalty):
+  twap       objective=2.5319  cost=1.3731  cvar95(cost)=7.0666
+  nodrift    objective=2.3271  cost=1.5341  cvar95(cost)=6.1676
+  nodrift_s1 objective=2.3647  cost=1.4444  cvar95(cost)=6.4508
+  nft        objective=2.3234  cost=1.5374  cvar95(cost)=6.1729
+  nft_s1     objective=2.3253  cost=1.5465  cvar95(cost)=6.1522
+  kft        objective=2.3367  cost=1.5322  cvar95(cost)=6.2276
+  kft_s1     objective=2.3361  cost=1.5455  cvar95(cost)=6.1928
+  kft2       objective=2.3312  cost=1.5339  cvar95(cost)=6.2035
+  kft2_s1    objective=2.3313  cost=1.5501  cvar95(cost)=6.1632
+
+seed-averaged policies:
+  nodrift      objective=2.3459  cost=1.4893  cvar95(cost)=6.3005
+  nft          objective=2.3243  cost=1.5420  cvar95(cost)=6.1626
+  kft          objective=2.3364  cost=1.5388  cvar95(cost)=6.2102
+  kft2         objective=2.3313  cost=1.5420  cvar95(cost)=6.1833
+  gated_kft    objective=2.3300  cost=1.5369  cvar95(cost)=6.1953
+  gated_kft2   objective=2.3277  cost=1.5404  cvar95(cost)=6.1764
+  twap         objective=2.5319  cost=1.3731  cvar95(cost)=7.0666
+
+paired objective difference (negative = first is cheaper), block bootstrap 95% CI:
+  nodrift     - twap    : mean=-0.1860  CI=[-0.2322, -0.1479]
+  nft         - nodrift : mean=-0.0216  CI=[-0.0421, -0.0025]
+  kft         - nft     : mean=+0.0120  CI=[+0.0051, +0.0193]
+  kft2        - nft     : mean=+0.0069  CI=[+0.0029, +0.0109]
+  kft         - kft2    : mean=+0.0051  CI=[+0.0019, +0.0085]
+  gated_kft   - nft     : mean=+0.0057  CI=[+0.0003, +0.0114]
+  gated_kft2  - nft     : mean=+0.0034  CI=[+0.0005, +0.0062]
+
+solver noise floor (nodrift seed1 - seed0): +0.0376

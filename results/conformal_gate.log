@@ -1,0 +1,11 @@
+90% predictive intervals for 5-day relative return, test period
+           overall   2023  2024  2025  2026   mean width
+static     0.970     0.988  0.988  0.932  0.970   3.226
+rolling    0.896     0.928  0.889  0.836  0.936   2.328
+aci        0.896     0.904  0.873  0.872  0.940   2.342
+
+gate on (trailing calibration slope >= 0.5): train years 0.68, test 0.37
+  2023: gate on 0.04
+  2024: gate on 0.94
+  2025: gate on 0.34
+  2026: gate on 0.15

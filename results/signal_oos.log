@@ -1,0 +1,8 @@
+train        n=2517  dz slope=-0.0211 (t=-4.88, half-life   32.8d)   rel-return slope=-0.092 (t=-5.06)  z mean=-0.00 std=1.00
+test         n= 990  dz slope=-0.0030 (t=-1.17, half-life  230.1d)   rel-return slope=-0.013 (t=-1.26)  z mean=-1.52 std=1.78
+test 2023    n= 250  dz slope=-0.0322 (t=-2.06, half-life   21.5d)   rel-return slope=-0.151 (t=-2.35)  z mean=-0.09 std=0.56
+test 2024    n= 252  dz slope=-0.0317 (t=-2.01, half-life   21.9d)   rel-return slope=-0.145 (t=-2.20)  z mean=+0.06 std=0.48
+test 2025    n= 250  dz slope=-0.0017 (t=-0.22, half-life  401.5d)   rel-return slope=-0.005 (t=-0.15)  z mean=-2.25 std=1.06
+test 2026    n= 238  dz slope=-0.0598 (t=-2.90, half-life   11.6d)   rel-return slope=-0.266 (t=-3.18)  z mean=-3.94 std=0.52
+BNN posterior-mean train: R2(dz)=+0.0146  R2(rel return)=+0.0130  sign acc(rel return)=0.515
+BNN posterior-mean test: R2(dz)=-0.1746  R2(rel return)=-0.2127  sign acc(rel return)=0.489

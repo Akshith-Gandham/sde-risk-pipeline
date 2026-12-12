@@ -1,0 +1,5 @@
+stage 0 (+12 iters): relL2(u vs exact)=0.0176 mean_cost=0.6977 cvar95=2.2823 (165s)
+stage 1 (+4 iters): relL2(u vs exact)=0.0134 mean_cost=0.6977 cvar95=2.2823 (91s)
+stage 2 (+4 iters): relL2(u vs exact)=0.0116 mean_cost=0.6976 cvar95=2.2822 (242s)
+stage 3 (+4 iters): relL2(u vs exact)=0.0093 mean_cost=0.6976 cvar95=2.2822 (225s)
+stage 4 (+4 iters): relL2(u vs exact)=0.0135 mean_cost=0.6977 cvar95=2.2823 (172s)

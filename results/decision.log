@@ -1,0 +1,12 @@
+exact        relL2(u)=0.000 true: mean=0.6976 cvar95=2.2822 | held-out draws: mean=0.9174 worst3=1.0953 max=1.1998
+zero         relL2(u)=1.000 true: mean=0.7577 cvar95=2.5047 | held-out draws: mean=1.0622 worst3=1.3318 max=1.5298
+plug-in GPI-PINN trained (228s)
+plug-in      relL2(u)=0.160 true: mean=0.7005 cvar95=2.2878 | held-out draws: mean=0.9159 worst3=1.0921 max=1.2033
+plug-in-ft fine-tuned (126s)
+plug-in-ft   relL2(u)=0.167 true: mean=0.7008 cvar95=2.2882 | held-out draws: mean=0.9171 worst3=1.0977 max=1.2147
+bayes-avg fine-tuned (536s)
+bayes-avg    relL2(u)=0.403 true: mean=0.7069 cvar95=2.3125 | held-out draws: mean=0.9162 worst3=1.0906 max=1.2028
+robust-0.5 fine-tuned (595s)
+robust-0.5   relL2(u)=0.483 true: mean=0.7113 cvar95=2.3317 | held-out draws: mean=0.9185 worst3=1.0928 max=1.2049
+robust-1.0 fine-tuned (755s)
+robust-1.0   relL2(u)=0.540 true: mean=0.7176 cvar95=2.3502 | held-out draws: mean=0.9238 worst3=1.0999 max=1.2149

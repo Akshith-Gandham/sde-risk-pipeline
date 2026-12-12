@@ -1,0 +1,15 @@
+Kalman standardized-innovation signal; next-day relative return on z (delta chosen on train only)
+  delta=1e-06 train slope=-0.221 t=-3.04 | test slope=-0.267 t=-2.89 OOS R2=+0.0117  beta range 0.83-0.90
+  delta=1e-05 train slope=-0.534 t=-3.16 | test slope=-0.474 t=-3.30 OOS R2=+0.0150  beta range 0.84-0.92
+  delta=1e-04 train slope=-1.156 t=-3.21 | test slope=-0.778 t=-3.34 OOS R2=+0.0106  beta range 0.83-0.96
+  delta=1e-03 train slope=-2.447 t=-3.11 | test slope=-1.518 t=-2.90 OOS R2=+0.0070  beta range 0.83-1.02
+selected delta = 0.0001
+
+OOS R2 by year (selected delta):
+  2023: R2=+0.0112  corr(pred, realized)=+0.124
+  2024: R2=+0.0428  corr(pred, realized)=+0.217
+  2025: R2=-0.0337  corr(pred, realized)=+0.029
+  2026: R2=+0.0215  corr(pred, realized)=+0.149
+
+trailing-slope gate (>=0.5, same rule as before): on 0.65 of test days
+  OOS R2 ungated=+0.0106  gated=+0.0074  on gate-on days only=+0.0123
