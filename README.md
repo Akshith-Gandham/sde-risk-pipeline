@@ -21,7 +21,7 @@ References:
 
 ## Reproduce the headline numbers
 
-With the local data and trained policies in place, `make reproduce-fast` runs the tests, re-runs the refined backtest and the impact sensitivity sweep, and checks every number in `CLAIMS.csv` against the result files (about 1.5 minutes on CPU). Each result file carries a manifest with the git SHA, dirty flag, data checksums and seeds. Rebuilding the policies from raw prices is not automated yet.
+Given `data/prices.csv` and `data/pair.txt` (the price pair chosen by `scripts/08_fetch_prices.py`), `make reproduce` rebuilds everything in a clean `repro_run/` folder and checks every number in `CLAIMS.csv` against the result files: drift fit, Kalman signal, neural LQ benchmark, no-drift policies (two seeds), path-wise refinement, the control policy, the real-price backtest and the impact sweep. On a 20-core CPU it takes about 16 minutes and all 29 claims verify, including the 0.0376 seed noise floor, because CPU training is seeded and deterministic. `make reproduce-fast` skips retraining and re-scores the saved policies in about 1.5 minutes. Result files carry a manifest with git SHA, dirty flag, data checksums and seeds.
 
 ## Roadmap
 
