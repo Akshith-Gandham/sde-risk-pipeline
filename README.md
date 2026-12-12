@@ -19,6 +19,10 @@ References:
     conda activate sde-risk
     pytest
 
+## Reproduce the headline numbers
+
+With the local data and trained policies in place, `make reproduce-fast` runs the tests, re-runs the refined backtest and the impact sensitivity sweep, and checks every number in `CLAIMS.csv` against the result files (about 1.5 minutes on CPU). Each result file carries a manifest with the git SHA, dirty flag, data checksums and seeds. Rebuilding the policies from raw prices is not automated yet.
+
 ## Roadmap
 
 - [x] Synthetic processes, BNN estimator, B-spline baseline

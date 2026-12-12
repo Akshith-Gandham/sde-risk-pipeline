@@ -1,0 +1,30 @@
+claim_id,claim_text,result_file,json_path,expected_value,tol,git_sha,caveats
+kft-nft.mean,"Posterior-mean drift policy minus refined no-drift control (cost objective), circular block bootstrap block=10, mean",results/backtest_refined.json,kft-nft.mean,0.0120283,2e-4,,"985 overlapping 5-day windows, 2023-2026, one pair (EWA/EWC), two solver seeds"
+kft-nft.lo,"Posterior-mean drift policy minus refined no-drift control (cost objective), circular block bootstrap block=10, lo",results/backtest_refined.json,kft-nft.lo,0.00523902,2e-4,,"985 overlapping 5-day windows, 2023-2026, one pair (EWA/EWC), two solver seeds"
+kft-nft.hi,"Posterior-mean drift policy minus refined no-drift control (cost objective), circular block bootstrap block=10, hi",results/backtest_refined.json,kft-nft.hi,0.0189198,2e-4,,"985 overlapping 5-day windows, 2023-2026, one pair (EWA/EWC), two solver seeds"
+kft2-nft.mean,"Robust drift policy minus refined no-drift control, circular block bootstrap block=10, mean",results/backtest_refined.json,kft2-nft.mean,0.00692088,2e-4,,"985 overlapping 5-day windows, 2023-2026, one pair (EWA/EWC), two solver seeds"
+kft2-nft.lo,"Robust drift policy minus refined no-drift control, circular block bootstrap block=10, lo",results/backtest_refined.json,kft2-nft.lo,0.00320379,2e-4,,"985 overlapping 5-day windows, 2023-2026, one pair (EWA/EWC), two solver seeds"
+kft2-nft.hi,"Robust drift policy minus refined no-drift control, circular block bootstrap block=10, hi",results/backtest_refined.json,kft2-nft.hi,0.0107755,2e-4,,"985 overlapping 5-day windows, 2023-2026, one pair (EWA/EWC), two solver seeds"
+gated_kft-nft.mean,"Gated posterior-mean drift minus control, circular block bootstrap block=10, mean",results/backtest_refined.json,gated_kft-nft.mean,0.00567232,2e-4,,"985 overlapping 5-day windows, 2023-2026, one pair (EWA/EWC), two solver seeds"
+gated_kft-nft.lo,"Gated posterior-mean drift minus control, circular block bootstrap block=10, lo",results/backtest_refined.json,gated_kft-nft.lo,0.000579775,2e-4,,"985 overlapping 5-day windows, 2023-2026, one pair (EWA/EWC), two solver seeds"
+gated_kft-nft.hi,"Gated posterior-mean drift minus control, circular block bootstrap block=10, hi",results/backtest_refined.json,gated_kft-nft.hi,0.011338,2e-4,,"985 overlapping 5-day windows, 2023-2026, one pair (EWA/EWC), two solver seeds"
+gated_kft2-nft.mean,"Gated robust drift minus control, circular block bootstrap block=10, mean",results/backtest_refined.json,gated_kft2-nft.mean,0.00338389,2e-4,,"985 overlapping 5-day windows, 2023-2026, one pair (EWA/EWC), two solver seeds"
+gated_kft2-nft.lo,"Gated robust drift minus control, circular block bootstrap block=10, lo",results/backtest_refined.json,gated_kft2-nft.lo,0.000722638,2e-4,,"985 overlapping 5-day windows, 2023-2026, one pair (EWA/EWC), two solver seeds"
+gated_kft2-nft.hi,"Gated robust drift minus control, circular block bootstrap block=10, hi",results/backtest_refined.json,gated_kft2-nft.hi,0.00627439,2e-4,,"985 overlapping 5-day windows, 2023-2026, one pair (EWA/EWC), two solver seeds"
+nodrift-twap.mean,"Refined no-drift AC policy minus TWAP, circular block bootstrap block=10, mean",results/backtest_refined.json,nodrift-twap.mean,-0.186027,2e-4,,"985 overlapping 5-day windows, 2023-2026, one pair (EWA/EWC), two solver seeds"
+nodrift-twap.lo,"Refined no-drift AC policy minus TWAP, circular block bootstrap block=10, lo",results/backtest_refined.json,nodrift-twap.lo,-0.232748,2e-4,,"985 overlapping 5-day windows, 2023-2026, one pair (EWA/EWC), two solver seeds"
+nodrift-twap.hi,"Refined no-drift AC policy minus TWAP, circular block bootstrap block=10, hi",results/backtest_refined.json,nodrift-twap.hi,-0.142446,2e-4,,"985 overlapping 5-day windows, 2023-2026, one pair (EWA/EWC), two solver seeds"
+noise_floor_nodrift,"Solver seed-to-seed difference, refined no-drift",results/backtest_refined.json,noise_floor_nodrift,0.0375527,5e-4,,
+kft-nft.block1.lo,Lower CI end for kft-nft at block length 1,results/backtest_refined.json,kft-nft_block1.lo,0.00785462,2e-4,,
+kft-nft.block5.lo,Lower CI end for kft-nft at block length 5,results/backtest_refined.json,kft-nft_block5.lo,0.00581365,2e-4,,
+kft-nft.block10.lo,Lower CI end for kft-nft at block length 10,results/backtest_refined.json,kft-nft_block10.lo,0.00523902,2e-4,,
+kft-nft.block20.lo,Lower CI end for kft-nft at block length 20,results/backtest_refined.json,kft-nft_block20.lo,0.00493649,2e-4,,
+kft-nft.block40.lo,Lower CI end for kft-nft at block length 40,results/backtest_refined.json,kft-nft_block40.lo,0.00540202,2e-4,,
+impact.eta0.5_alpha0.6.kft-nft,kft-nft mean under impact law eta0.5_alpha0.6,results/impact_sensitivity.json,eta0p5_alpha0p6.kft-nft.mean,0.0216362,2e-4,,"policies trained at eta=2 alpha=0.6, evaluation only"
+impact.eta0.5_alpha0.6.kft2-nft,kft2-nft mean under impact law eta0.5_alpha0.6,results/impact_sensitivity.json,eta0p5_alpha0p6.kft2-nft.mean,0.011738,2e-4,,"policies trained at eta=2 alpha=0.6, evaluation only"
+impact.eta2.0_alpha0.6.kft-nft,kft-nft mean under impact law eta2.0_alpha0.6,results/impact_sensitivity.json,eta2p0_alpha0p6.kft-nft.mean,0.0120283,2e-4,,"policies trained at eta=2 alpha=0.6, evaluation only"
+impact.eta2.0_alpha0.6.kft2-nft,kft2-nft mean under impact law eta2.0_alpha0.6,results/impact_sensitivity.json,eta2p0_alpha0p6.kft2-nft.mean,0.00692088,2e-4,,"policies trained at eta=2 alpha=0.6, evaluation only"
+impact.eta4.0_alpha0.6.kft-nft,kft-nft mean under impact law eta4.0_alpha0.6,results/impact_sensitivity.json,eta4p0_alpha0p6.kft-nft.mean,-0.00078228,2e-4,,"policies trained at eta=2 alpha=0.6, evaluation only"
+impact.eta4.0_alpha0.6.kft2-nft,kft2-nft mean under impact law eta4.0_alpha0.6,results/impact_sensitivity.json,eta4p0_alpha0p6.kft2-nft.mean,0.000498024,2e-4,,"policies trained at eta=2 alpha=0.6, evaluation only"
+lq_value_err,"Neural solver vs Riccati, held-out relative L2 of value",results/gpi_pinn_lq.log,re:final held-out relL2: value=([0-9.]+),0.003,1e-6,,
+lq_control_err,"Neural solver vs Riccati, held-out relative L2 of control",results/gpi_pinn_lq.log,re:control=([0-9.]+),0.0065,1e-6,,

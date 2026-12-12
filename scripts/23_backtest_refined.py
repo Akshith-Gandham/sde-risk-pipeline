@@ -1,14 +1,20 @@
+import time
+
 import numpy as np
 import pandas as pd
 import torch
 
 from sdepipe.control.liquidation import LiqPolicy, LiquidationProblem, zero_drift
+from sdepipe.risk.bootstrap import paired_ci
+from sdepipe.manifest import write_result
 from sdepipe.risk.metrics import cvar
 
 ETA, ALPHA, GAMMA, LAM, PSI, T, EPS = 2.0, 0.6, 0.1, 0.1, 10.0, 5.0, 1e-4
 STEPS = 20
 dt = T / STEPS
 rng = np.random.default_rng(0)
+t_start = time.time()
+metrics = {}
 
 d = torch.load("data/drift.pt", weights_only=False)
 prob = LiquidationProblem(d["cov3"].numpy(), zero_drift, eta=ETA, alpha=ALPHA, gamma=GAMMA, lam=LAM, psi=PSI, horizon=T)
@@ -118,23 +124,35 @@ for n, (o, c) in combo.items():
     print(f"  {n:12s} objective={o.mean():.4f}  cost={c.mean():.4f}  cvar95(cost)={cvar(c, 0.95):.4f}")
 
 
-def boot(diff, block=10, n=2000):
-    nb = int(np.ceil(len(diff) / block))
-    means = []
-    for _ in range(n):
-        st = rng.integers(0, len(diff) - block, nb)
-        means.append(np.concatenate([diff[s:s + block] for s in st])[:len(diff)].mean())
-    return np.percentile(means, [2.5, 97.5])
-
-
 print("\npaired objective difference (negative = first is cheaper), block bootstrap 95% CI:")
 pairs = [("nodrift", "twap"), ("nft", "nodrift"), ("kft", "nft"), ("kft2", "nft"), ("kft", "kft2"), ("gated_kft", "nft"), ("gated_kft2", "nft")]
 for a, b in pairs:
     if a not in combo or b not in combo:
         continue
-    diff = combo[a][0] - combo[b][0]
-    lo, hi = boot(diff)
-    print(f"  {a:11s} - {b:8s}: mean={diff.mean():+.4f}  CI=[{lo:+.4f}, {hi:+.4f}]")
+    m, lo, hi = paired_ci(combo[a][0], combo[b][0], block=10)
+    print(f"  {a:11s} - {b:8s}: mean={m:+.4f}  CI=[{lo:+.4f}, {hi:+.4f}]")
+    metrics[f"{a}-{b}"] = {"mean": m, "lo": lo, "hi": hi}
 if "nodrift" in obj and "nodrift_s1" in obj:
     diff = obj["nodrift_s1"] - obj["nodrift"]
     print(f"\nsolver noise floor (nodrift seed1 - seed0): {diff.mean():+.4f}")
+
+print("\nblock-length sensitivity of the 95% CI (circular block bootstrap):")
+for a, b in [("kft", "nft"), ("kft2", "nft"), ("gated_kft", "nft"), ("gated_kft2", "nft")]:
+    if a not in combo or b not in combo:
+        continue
+    row = []
+    for blk in (1, 5, 10, 20, 40):
+        m, lo, hi = paired_ci(combo[a][0], combo[b][0], block=blk)
+        row.append(f"b={blk}: [{lo:+.4f},{hi:+.4f}]")
+    print(f"  {a:11s} - {b:4s}: " + "  ".join(row))
+
+if "nodrift" in obj and "nodrift_s1" in obj:
+    metrics["noise_floor_nodrift"] = float((obj["nodrift_s1"] - obj["nodrift"]).mean())
+if "kft" in obj and "kft_s1" in obj:
+    metrics["noise_floor_kft"] = float((obj["kft_s1"] - obj["kft"]).mean())
+metrics["windows"] = int(W)
+for blk in (1, 5, 10, 20, 40):
+    m, lo, hi = paired_ci(combo["kft"][0], combo["nft"][0], block=blk)
+    metrics[f"kft-nft_block{blk}"] = {"mean": m, "lo": lo, "hi": hi}
+write_result("results/backtest_refined.json", metrics, seeds=[0, 1], data_files=["data/prices.csv"], config={"eta": ETA, "alpha": ALPHA, "gamma": GAMMA, "lam": LAM, "psi": PSI, "T": T, "block": 10}, started=t_start)
+print("DONE:backtest_refined")
